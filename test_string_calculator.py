@@ -18,4 +18,9 @@ class TestStringCalculator:
     def test_two_comma_separated_numbers_return_sum(self):
         """TC-003: Two comma-separated numbers should return their sum"""
         calculator = StringCalculator()
-        assert calculator.add("1,5") == 6 
+        assert calculator.add("1,5") == 6
+    
+    def test_multiple_comma_separated_numbers_return_sum(self):
+        """TC-004: Multiple comma-separated numbers should return their sum"""
+        calculator = StringCalculator()
+        assert calculator.add("1,2,3,4,5") == 15 
