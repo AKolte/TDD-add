@@ -13,4 +13,9 @@ class TestStringCalculator:
     def test_single_number_returns_that_number(self):
         """TC-002: Single number should return that number"""
         calculator = StringCalculator()
-        assert calculator.add("1") == 1 
+        assert calculator.add("1") == 1
+    
+    def test_two_comma_separated_numbers_return_sum(self):
+        """TC-003: Two comma-separated numbers should return their sum"""
+        calculator = StringCalculator()
+        assert calculator.add("1,5") == 6 
