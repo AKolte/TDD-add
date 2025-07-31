@@ -28,4 +28,9 @@ class TestStringCalculator:
     def test_newlines_as_delimiters(self):
         """TC-005: Newlines should be handled as delimiters"""
         calculator = StringCalculator()
-        assert calculator.add("1\n2,3") == 6 
+        assert calculator.add("1\n2,3") == 6
+    
+    def test_custom_delimiter(self):
+        """TC-006: Custom delimiter with // syntax should work"""
+        calculator = StringCalculator()
+        assert calculator.add("//;\n1;2") == 3 

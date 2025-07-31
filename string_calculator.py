@@ -5,6 +5,14 @@ class StringCalculator:
         """Add numbers from a string input"""
         if not numbers:
             return 0
+        
+        # Handle custom delimiters
+        if numbers.startswith('//'):
+            delimiter_end = numbers.find('\n')
+            delimiter = numbers[2:delimiter_end]
+            numbers = numbers[delimiter_end + 1:]
+            return sum(int(num) for num in numbers.split(delimiter))
+        
         # Replace newlines with commas to handle both delimiters
         numbers = numbers.replace('\n', ',')
         if ',' in numbers:
