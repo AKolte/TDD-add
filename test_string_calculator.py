@@ -33,4 +33,9 @@ class TestStringCalculator:
     def test_custom_delimiter(self):
         """TC-006: Custom delimiter with // syntax should work"""
         calculator = StringCalculator()
-        assert calculator.add("//;\n1;2") == 3 
+        assert calculator.add("//;\n1;2") == 3
+    
+    def test_custom_delimiter_with_multiple_numbers(self):
+        """TC-007: Custom delimiter should work with multiple numbers"""
+        calculator = StringCalculator()
+        assert calculator.add("//|\n1|2|3|4") == 10 
