@@ -23,4 +23,9 @@ class TestStringCalculator:
     def test_multiple_comma_separated_numbers_return_sum(self):
         """TC-004: Multiple comma-separated numbers should return their sum"""
         calculator = StringCalculator()
-        assert calculator.add("1,2,3,4,5") == 15 
+        assert calculator.add("1,2,3,4,5") == 15
+    
+    def test_newlines_as_delimiters(self):
+        """TC-005: Newlines should be handled as delimiters"""
+        calculator = StringCalculator()
+        assert calculator.add("1\n2,3") == 6 
