@@ -43,4 +43,10 @@ class TestStringCalculator:
     def test_custom_delimiter_with_newlines(self):
         """TC-008: Custom delimiter should work with newlines"""
         calculator = StringCalculator()
-        assert calculator.add("//;\n1;2\n3") == 6 
+        assert calculator.add("//;\n1;2\n3") == 6
+    
+    def test_single_negative_number_throws_exception(self):
+        """TC-009: Single negative number should throw exception"""
+        calculator = StringCalculator()
+        with pytest.raises(ValueError, match="negative numbers not allowed -1"):
+            calculator.add("-1") 

@@ -13,10 +13,18 @@ class StringCalculator:
             numbers = numbers[delimiter_end + 1:]
             # Replace newlines with custom delimiter
             numbers = numbers.replace('\n', delimiter)
-            return sum(int(num) for num in numbers.split(delimiter))
+            num_list = [int(num) for num in numbers.split(delimiter)]
+        else:
+            # Replace newlines with commas to handle both delimiters
+            numbers = numbers.replace('\n', ',')
+            if ',' in numbers:
+                num_list = [int(num) for num in numbers.split(',')]
+            else:
+                num_list = [int(numbers)]
         
-        # Replace newlines with commas to handle both delimiters
-        numbers = numbers.replace('\n', ',')
-        if ',' in numbers:
-            return sum(int(num) for num in numbers.split(','))
-        return int(numbers) 
+        # Check for negative numbers
+        negatives = [num for num in num_list if num < 0]
+        if negatives:
+            raise ValueError(f"negative numbers not allowed {negatives[0]}")
+        
+        return sum(num_list) 
