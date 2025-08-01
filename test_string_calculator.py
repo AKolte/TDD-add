@@ -55,4 +55,10 @@ class TestStringCalculator:
         """TC-010: Multiple negative numbers should throw exception with all negatives"""
         calculator = StringCalculator()
         with pytest.raises(ValueError, match="negative numbers not allowed -1,-2,-3"):
-            calculator.add("-1,-2,-3") 
+            calculator.add("-1,-2,-3")
+    
+    def test_mixed_positive_and_negative_numbers_throws_exception(self):
+        """TC-011: Mixed positive and negative numbers should throw exception"""
+        calculator = StringCalculator()
+        with pytest.raises(ValueError, match="negative numbers not allowed -2,-4"):
+            calculator.add("1,-2,3,-4,5") 
