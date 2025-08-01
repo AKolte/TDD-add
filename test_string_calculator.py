@@ -61,4 +61,16 @@ class TestStringCalculator:
         """TC-011: Mixed positive and negative numbers should throw exception"""
         calculator = StringCalculator()
         with pytest.raises(ValueError, match="negative numbers not allowed -2,-4"):
-            calculator.add("1,-2,3,-4,5") 
+            calculator.add("1,-2,3,-4,5")
+    
+    def test_zero_values_handled_correctly(self):
+        """TC-012: Zero values should be handled correctly"""
+        calculator = StringCalculator()
+        assert calculator.add("0,0,0") == 0
+        assert calculator.add("1,0,2") == 3
+    
+    def test_large_numbers_handled_correctly(self):
+        """TC-013: Large numbers should be handled correctly"""
+        calculator = StringCalculator()
+        assert calculator.add("1000,2000,3000") == 6000
+        assert calculator.add("999999,1") == 1000000 
