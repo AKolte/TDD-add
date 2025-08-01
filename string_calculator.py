@@ -25,6 +25,7 @@ class StringCalculator:
         # Check for negative numbers
         negatives = [num for num in num_list if num < 0]
         if negatives:
-            raise ValueError(f"negative numbers not allowed {negatives[0]}")
+            negative_str = ','.join(str(num) for num in negatives)
+            raise ValueError(f"negative numbers not allowed {negative_str}")
         
         return sum(num_list) 
